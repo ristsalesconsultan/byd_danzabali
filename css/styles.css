@@ -137,3 +137,18 @@ h1.eyebrow{margin:0}
 .ckb .btn{margin:0;padding:10px 22px;flex:1;font-family:inherit;cursor:pointer;text-align:center}
 .ckb .btn{border-color:#111;color:#111}.ckb .btn.p{border-color:var(--red);color:#fff}
 @media(min-width:641px){.ckb{right:auto;left:16px;bottom:16px;max-width:400px}.ckb .btn{flex:0 0 auto}}
+/* Spesifikasi lengkap (detail kendaraan) */
+.fsw{display:grid;gap:14px;margin:18px 0 8px}
+.fsd{border:1px solid #ddd;border-radius:14px;overflow:hidden;background:#fff}
+.fsd>summary{cursor:pointer;list-style:none;padding:16px 18px;font-weight:700;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.fsd>summary::-webkit-details-marker{display:none}
+.fsd>summary::after{content:"+";font-size:22px;line-height:1;font-weight:400}
+.fsd[open]>summary::after{content:"–"}
+.fst{min-width:0}
+.fst thead th{background:#f4f4f5;font-size:13px;font-weight:700}
+.fst th,.fst td{vertical-align:top;line-height:1.45}
+.fst tbody th{font-weight:600;width:32%;color:#333;position:sticky;left:0;background:#fff;z-index:1}
+.fst td.fss{text-align:left}
+.fsh{display:none}
+.fst tr:last-child th,.fst tr:last-child td{border-bottom:0}
+@media (max-width:600px){.fst th,.fst td{font-size:13px;padding:10px 9px}.fst tbody th{min-width:112px;width:28%}.fsh{display:block}}
