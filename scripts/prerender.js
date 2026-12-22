@@ -50,7 +50,8 @@ function sandbox(appSrc) {
     document: { querySelector: el, querySelectorAll: () => [], getElementById: () => null, addEventListener() {} },
     addEventListener() {}, matchMedia: () => ({ matches: true }), setTimeout: f => { f(); return 0; }, setInterval: () => 0, clearInterval() {}
   };
-  const script = data + '\nlet cur=0,flt="Semua",auto,GM="",gi=0,ti=2;\n' + helpers + '\n' + seo + '\n' + sub + '\n' + hero + '\n;hero(0);\n' + kat + '\n' + det +
+  const specs = fs.existsSync(path.join(root, 'js', 'specs.js')) ? fs.readFileSync(path.join(root, 'js', 'specs.js'), 'utf8') + '\n' : ''; // spesifikasi lengkap (fsHtml)
+  const script = specs + data + '\nlet cur=0,flt="Semua",auto,GM="",gi=0,ti=2;\n' + helpers + '\n' + seo + '\n' + sub + '\n' + hero + '\n;hero(0);\n' + kat + '\n' + det +
     '\n;({M,IMG,IMGH,SEO,detail,DV,find,cv,est,rp,bnm})';
   const api = vm.runInNewContext(script, sb, { filename: 'app.js(prerender)', timeout: 5000 });
   return { api, els };
