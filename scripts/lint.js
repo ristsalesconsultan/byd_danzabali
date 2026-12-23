@@ -38,7 +38,7 @@ try {
   ok(api.M.length >= 10, 'Catalog has fewer than 10 models');
   ok(pages.length === api.M.length + 2, 'Expected one page per model + home + simulasi-kredit, got ' + pages.length);
 } catch (e) { err('page generation failed: ' + e.message) }
-const ORIGIN = 'https://byd-bali.vercel.app', byPath = new Map(pages.map(p => [p.path, p]));
+const ORIGIN = 'https://byddanzabali.info', byPath = new Map(pages.map(p => [p.path, p]));
 const seenT = new Map(), seenD = new Map(), seenH = new Map();
 const assetOk = u => fs.existsSync(path.join(root, u.split('#')[0].split('?')[0].replace(/^\//, '')));
 for (const p of pages) {

@@ -10,7 +10,7 @@
 // CLI (kept for backward compatibility):  node scripts/prerender.js [--check]
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const root = path.join(__dirname, '..');
-const DEFAULT_ORIGIN = 'https://byd-bali.vercel.app';
+const DEFAULT_ORIGIN = 'https://byddanzabali.info';
 
 function slice(src, from, to, label) {
   const a = src.indexOf(from);
