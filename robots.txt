@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://byd-bali.vercel.app/sitemap.xml
+Sitemap: https://byddanzabali.info/sitemap.xml

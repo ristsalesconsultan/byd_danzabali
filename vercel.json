@@ -6,6 +6,17 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "byd-bali.vercel.app"
+        }
+      ],
+      "destination": "https://byddanzabali.info/:path*",
+      "statusCode": 301
+    },
+    {
       "source": "/model",
       "destination": "/#models",
       "permanent": false
