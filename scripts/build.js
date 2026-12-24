@@ -18,6 +18,7 @@ const w=(f,c)=>{const p=path.join(dist,f);fs.mkdirSync(path.dirname(p),{recursiv
 const base=buildPages(),pages=site?buildPages({origin:site}):base;
 for(const p of pages)w(p.file,p.html);
 w('404.html',fs.readFileSync(path.join(root,'404.html'),'utf8'));
+for(const f of fs.readdirSync(root))if(/^google[0-9a-f]+\.html$/.test(f))fs.copyFileSync(path.join(root,f),path.join(dist,f)); // verifikasi Google Search Console
 // sitemap: lastmod comes from seo-lastmod.json (updated by `npm run seo:sync` when real content changes)
 let mf={};try{mf=JSON.parse(fs.readFileSync(path.join(root,'seo-lastmod.json'),'utf8'))}catch(e){}
 const stale=base.filter(p=>!mf[p.path]||mf[p.path].hash!==fingerprint(p));
