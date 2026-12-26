@@ -1,50 +1,62 @@
 {
   "/": {
-    "hash": "b2a58189edd88b55",
-    "lastmod": "2026-12-23"
+    "hash": "77a3c45bd7ec5d3a",
+    "lastmod": "2026-12-26"
   },
   "/simulasi-kredit": {
-    "hash": "bb67e0d99cb1c2fd",
-    "lastmod": "2026-12-23"
+    "hash": "3f236d0a16d5e752",
+    "lastmod": "2026-12-26"
+  },
+  "/promo": {
+    "hash": "3268b58e4fc36923",
+    "lastmod": "2026-12-26"
+  },
+  "/harga": {
+    "hash": "b6598b4f6cc651c4",
+    "lastmod": "2026-12-26"
+  },
+  "/test-drive": {
+    "hash": "1d703ae26cb6919c",
+    "lastmod": "2026-12-26"
   },
   "/model/atto-1": {
-    "hash": "b55e09d4884419c0",
-    "lastmod": "2026-12-23"
+    "hash": "4b22db9b9c8b53de",
+    "lastmod": "2026-12-26"
   },
   "/model/atto-3": {
-    "hash": "0bb8251626fc5bc5",
-    "lastmod": "2026-12-23"
+    "hash": "2bfb19fa00441478",
+    "lastmod": "2026-12-26"
   },
   "/model/dolphin": {
-    "hash": "2821037dbbafa406",
-    "lastmod": "2026-12-23"
+    "hash": "8831b837585e8c6f",
+    "lastmod": "2026-12-26"
   },
   "/model/sealion-7": {
-    "hash": "aa7cd1a4944ca483",
-    "lastmod": "2026-12-23"
+    "hash": "7558b43be664f804",
+    "lastmod": "2026-12-26"
   },
   "/model/seal": {
-    "hash": "52617c809a93d561",
-    "lastmod": "2026-12-23"
+    "hash": "6d2667491cd56ade",
+    "lastmod": "2026-12-26"
   },
   "/model/m6": {
-    "hash": "7de6d31954e16d60",
-    "lastmod": "2026-12-23"
+    "hash": "2ede6ce1a6846114",
+    "lastmod": "2026-12-26"
   },
   "/model/m6-dm": {
-    "hash": "330727e254b24cf1",
-    "lastmod": "2026-12-23"
+    "hash": "2466066b74c3c2fc",
+    "lastmod": "2026-12-26"
   },
   "/model/titan-7-dm": {
-    "hash": "e7ab68be678b8d82",
-    "lastmod": "2026-12-23"
+    "hash": "c3ede83ee08267e6",
+    "lastmod": "2026-12-26"
   },
   "/model/denza-d9": {
-    "hash": "a6040e9827623602",
-    "lastmod": "2026-12-23"
+    "hash": "e9e521b385f3cd3f",
+    "lastmod": "2026-12-26"
   },
   "/model/denza-z9-gt": {
-    "hash": "9552c67f03aac973",
-    "lastmod": "2026-12-23"
+    "hash": "c3e2064d74573661",
+    "lastmod": "2026-12-26"
   }
 }
