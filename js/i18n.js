@@ -332,6 +332,8 @@ function fixSource(){
   list.forEach(function(x){x[0].nodeValue=keepWS(x[0].nodeValue,SRCMAP[x[1]])})
 }
 fixSource();
+document.querySelectorAll("[data-lang]").forEach(function(b){b.addEventListener("click",function(){set(b.getAttribute("data-lang"))})});
+document.addEventListener("byd:lang",function(e){document.querySelectorAll("[data-lang]").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-lang")===e.detail)})});
 var sel=document.getElementById("lang");
 if(sel)sel.addEventListener("change",function(){set(sel.value.toLowerCase())});
 var saved="id";try{saved=localStorage.getItem(LS)||"id"}catch(e){}

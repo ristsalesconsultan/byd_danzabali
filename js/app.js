@@ -93,11 +93,15 @@ default:return{ok:false,reason:"unknown_type"}}
 const ac=new AbortController(),to=setTimeout(()=>ac.abort(),ms||9000),h={"Content-Type":"application/json",apikey:SB.key};if(/^eyJ/.test(SB.key))h.Authorization="Bearer "+SB.key;
 try{const r=await fetch(SB.url+"/rest/v1/rpc/"+fn,{method:"POST",keepalive:!!ka,signal:ac.signal,headers:h,body:JSON.stringify(args)});const j=await r.json().catch(()=>({}));return r.ok&&j&&j.ok?{ok:true,id:j.id,customer_id:j.customer_id}:{ok:false,reason:(j&&(j.error||j.message))||"http_"+r.status}}catch(e){return{ok:false,reason:"network"}}finally{clearTimeout(to)}}
 const dpp=()=>Math.min(90,Math.max(0,parseFloat(String($("#kdp").value).replace(",","."))||0))/100,im=(m,i=0)=>`<img src="${IMG[m.id][i]}" alt="${bnm(m)} ${m.t}" loading="lazy" decoding="async">`;
-$("#sub").innerHTML=M.map(m=>`<a href="/model/${m.id}">${m.n}</a>`).join("");
+$("#sub").innerHTML=M.map(m=>`<a href="/model/${m.id}">${m.n}<small>${/-dm$/.test(m.id)?"PHEV":"EV"}</small></a>`).join("");
 /* Mobile nav: one state function keeps panel, scroll lock (html.nav-open), aria-expanded and the ☰/✕ icon in sync. */
 const NV=$("#mn"),BG=$("#bg"),navOpen=()=>NV.classList.contains("open"),modalOpen=()=>["#lp","#lb","#tdc"].some(q=>{const x=$(q);return x&&!x.hidden});
 function navSet(o){NV.classList.toggle("open",o);document.documentElement.classList.toggle("nav-open",o);BG.setAttribute("aria-expanded",o?"true":"false");BG.textContent=o?"✕":"☰"}
 BG.onclick=()=>navSet(!navOpen());
+$("#mx").onclick=()=>{navSet(false);BG.focus()};
+NV.addEventListener("click",e=>{if(e.target===NV){navSet(false);return}const s=e.target.closest(".dd>span");if(s&&getComputedStyle(BG).display!="none")s.parentElement.classList.toggle("open")});/* area gelap = tutup; judul grup = buka/tutup */
+NV.addEventListener("keydown",e=>{if((e.key=="Enter"||e.key==" ")&&e.target.matches(".dd>span")){e.preventDefault();e.target.click()}});
+$(".dd").classList.add("open");/* daftar model terbuka sejak awal */
 NV.addEventListener("click",e=>{if(e.target.closest("a"))navSet(false)});/* any link closes the menu */
 document.addEventListener("click",e=>{if(navOpen()&&!e.target.closest("#mn,#bg"))navSet(false)});/* tap outside the panel (logo / header strip) closes it */
 addEventListener("keydown",e=>{if(e.key=="Escape"&&navOpen()&&!modalOpen()){navSet(false);BG.focus()}});
