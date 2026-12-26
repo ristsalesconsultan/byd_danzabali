@@ -105,16 +105,17 @@ addEventListener("resize",()=>{if(navOpen()&&getComputedStyle(BG).display=="none
 $("#fab").href=wa("Halo BYD Arista Denpasar, saya ingin bertanya tentang BYD.");$("#dwa").href=$("#fab").href;
 let tk=0;addEventListener("scroll",()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;document.querySelector("header").classList.toggle("sc",scrollY>40);if(!RM)$("#bigname").style.transform=`translate3d(0,${scrollY*.12}px,0)`})},{passive:true});
 // seo meta (sumber tunggal judul, deskripsi, JSON-LD; dipakai juga oleh scripts/prerender.js dan scripts/pages.js)
-const DEALER={name:"Showroom BYD Arista Denpasar",alt:"BYD Arista Denpasar",street:"Jl. Gatot Subroto Barat No.99A, Pemecutan Kaja, Denpasar Utara",city:"Denpasar",region:"Bali",zip:"80111"};
+const DEALER={name:"Showroom BYD Arista Denpasar",alt:["BYD Arista Denpasar","BYD Arista Bali"],street:"Jl. Gatot Subroto Barat No.99A, Pemecutan Kaja, Denpasar Utara",city:"Denpasar",region:"Bali",zip:"80111"};
 const jt=n=>{const b=n>=1e9,x=n/(b?1e9:1e6);return"Rp "+String(+x.toFixed(3)).replace(".",",")+(b?" Miliar":" Juta")};/* konversi eksak dari harga katalog */
 const pw=m=>/-dm$/.test(m.id)?"plug-in hybrid":"listrik";
 function SEO(o){const U=p=>o+p,A=p=>/^https?:/.test(p)?p:o+p,id={site:o+"/#website",dealer:o+"/#dealer"};
 function meta(k,i){
-if(k=="home")return{path:"/",title:"BYD Arista Denpasar – Dealer BYD Bali, Harga OTR & Simulasi Kredit",desc:"Showroom BYD Arista Denpasar, dealer BYD di Denpasar, Bali: lihat harga OTR Bali, simulasi kredit DP & angsuran, dan booking test drive BYD.",img:"/images/brand/og-image.jpg",alt:"Showroom BYD Arista Denpasar – harga OTR Bali, simulasi kredit, dan test drive BYD"};
+if(k=="home")return{path:"/",title:"BYD Bali – Dealer BYD Arista Denpasar | Harga, Kredit, Test Drive",desc:"Dealer BYD Bali: BYD Arista Denpasar. Cek harga OTR mobil BYD, promo, simulasi kredit DP & cicilan, dan booking test drive di Denpasar.",img:"/images/brand/og-image.jpg",alt:"Showroom BYD Arista Denpasar – harga OTR Bali, simulasi kredit, dan test drive BYD"};
 if(k=="kredit")return{path:"/simulasi-kredit",title:"Simulasi Kredit BYD Bali – Cicilan & DP | BYD Arista Denpasar",desc:"Hitung estimasi DP dan cicilan BYD di Bali untuk tenor 12–60 bulan dari harga OTR Bali. Simulasi kredit BYD Bali di BYD Arista Denpasar.",img:"/images/brand/og-image.jpg",alt:"Simulasi kredit BYD Bali di BYD Arista Denpasar"};
-const m=find(i),c=cv(m),e=est(c,2,.2),n=m.v.length;
-return{path:"/model/"+m.id,title:"Harga "+bnm(m)+" Bali mulai "+jt(c[1]*1000)+" | BYD Arista Denpasar",
-desc:"Harga "+bnm(m)+" di Bali (OTR) mulai "+rp(c[1]*1000)+(n>1?" ("+n+" varian)":"")+". "+(e?"Cek estimasi DP & cicilan, simulasi kredit, dan test drive":"Tanyakan pembiayaan dan booking test drive")+" di BYD Arista Denpasar.",
+if(k=="page"){const P=PAGE_META[i];return{path:"/"+i,title:P.title,desc:P.desc,img:"/images/brand/og-image.jpg",alt:P.label+" – BYD Arista Denpasar"}}
+const m=find(i),c=cv(m),e=est(c,2,.2),n=m.v.length,L=bnm(m)+(m.id=="m6"?" EV":"");
+return{path:"/model/"+m.id,title:"Harga "+L+" Bali mulai "+jt(c[1]*1000)+" | BYD Arista Denpasar",
+desc:"Harga "+L+" di Bali (OTR) mulai "+rp(c[1]*1000)+(n>1?" ("+n+" varian)":"")+". "+(e?"Cek estimasi DP & cicilan, simulasi kredit, dan test drive":"Tanyakan pembiayaan dan booking test drive")+" di BYD Arista Denpasar.",
 img:IMG[m.id][0],alt:bnm(m)+" "+m.t+" – harga OTR Bali di BYD Arista Denpasar"}}
 const dealer=()=>({"@type":"AutoDealer","@id":id.dealer,name:DEALER.name,alternateName:DEALER.alt,url:U("/"),description:"Showroom BYD Arista Denpasar, dealer BYD di Denpasar, Bali: harga OTR Bali, simulasi kredit, dan test drive BYD.",telephone:"+"+WA,logo:U("/images/brand/byd-logo.png"),image:U("/images/brand/og-image.jpg"),brand:{"@type":"Brand",name:"BYD"},hasMap:"https://www.google.com/maps/search/?api=1&query=Jl.+Gatot+Subroto+Barat+No.99A+Pemecutan+Kaja+Denpasar+Utara+Bali+80111",address:{"@type":"PostalAddress",streetAddress:DEALER.street,addressLocality:DEALER.city,addressRegion:DEALER.region,postalCode:DEALER.zip,addressCountry:"ID"}});
 const site=()=>({"@type":"WebSite","@id":id.site,url:U("/"),name:"BYD Arista Denpasar",inLanguage:"id-ID",publisher:{"@id":id.dealer}});
@@ -122,7 +123,7 @@ function ld(k,i){const g=[site(),dealer()],mt=meta(k,i),url=U(mt.path);
 if(k=="home"){g.push({"@type":"ItemList","@id":U("/#model-list"),name:"Model BYD di BYD Arista Denpasar",itemListElement:M.map((m,j)=>({"@type":"ListItem",position:j+1,name:bnm(m),url:U("/model/"+m.id)}))});return{"@context":"https://schema.org","@graph":g}}
 const m=k=="model"?find(i):null,page={"@type":"WebPage","@id":url+"#webpage",url,name:mt.title,description:mt.desc,inLanguage:"id-ID",isPartOf:{"@id":id.site},primaryImageOfPage:{"@type":"ImageObject",url:A(mt.img)},breadcrumb:{"@id":url+"#breadcrumb"}};
 if(m)page.mainEntity={"@id":url+"#vehicle"};g.push(page);
-g.push({"@type":"BreadcrumbList","@id":url+"#breadcrumb",itemListElement:[{"@type":"ListItem",position:1,name:"Beranda",item:U("/")},{"@type":"ListItem",position:2,name:m?bnm(m):"Simulasi Kredit",item:url}]});
+g.push({"@type":"BreadcrumbList","@id":url+"#breadcrumb",itemListElement:[{"@type":"ListItem",position:1,name:"Beranda",item:U("/")},{"@type":"ListItem",position:2,name:m?bnm(m):k=="page"?PAGE_META[i].label:"Simulasi Kredit",item:url}]});
 if(m){const vs=m.v.filter(v=>v[1]).sort((a,b)=>a[1]-b[1]),of=v=>({"@type":"Offer",name:bnm(m)+" "+v[0],price:v[1]*1000,priceCurrency:"IDR",url,seller:{"@id":id.dealer}});
 g.push({"@type":["Car","Product"],"@id":url+"#vehicle",name:bnm(m),url,description:bnm(m)+" "+m.t+" "+pw(m)+" di BYD Arista Denpasar, dealer BYD Denpasar Bali. Harga OTR Bali mulai "+rp(vs[0][1]*1000)+".",brand:{"@type":"Brand",name:/^Denza/.test(m.n)?"Denza":"BYD"},model:m.n,bodyType:m.t,fuelType:pw(m)=="listrik"?"Electric":"Plug-in hybrid",image:IMG[m.id].map(A),
 offers:vs.length>1?{"@type":"AggregateOffer",priceCurrency:"IDR",lowPrice:vs[0][1]*1000,highPrice:vs[vs.length-1][1]*1000,offerCount:vs.length,offers:vs.map(of)}:of(vs[0])})}
@@ -161,6 +162,8 @@ DV.dataset.m=id;DV.innerHTML=`<div class="kv"><div class="wrap two"><div><div cl
 <section><div class="wrap"><nav class="bc" aria-label="Breadcrumb"><a href="/">Beranda</a><span aria-hidden="true">›</span><span aria-current="page">${B}</span></nav>${m.sp?`<h2 data-en="<b>Specifications</b>">Spesifikasi</h2><div class="spg">${m.sp.map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b></div>`).join("")}</div>`:""}<h2 data-en="${B} <b>prices &amp; variants in Bali</b>">Harga & varian <b>${B} di Bali</b></h2><p class="mi"><span>Varian ${B} di BYD Arista Denpasar: ${m.v.map(v=>v[0]).join(", ")}. Harga OTR Bali mulai ${rp(c[1]*1000)}.</span>${spec?" "+spec:""}</p><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Varian</th><th>Harga OTR Bali</th><th>Jarak tempuh</th><th>Baterai</th><th>Est. DP 20%</th><th>Est. angsuran (36 bln)</th></tr></thead><tbody>${rows}</tbody></table></div><p class="note">Harga OTR Bali mengacu pada price list dealer dan dapat berubah sewaktu-waktu. DP dan angsuran merupakan estimasi dan perlu dikonfirmasi kembali.</p>${typeof fsHtml=="function"?fsHtml(m):""}
 
 <h2 style="margin-top:56px" data-en="${B} <b>installments</b>">Cicilan <b>${B}</b></h2><p class="mi">${kr}</p>${e0?`<a class="btn ln" href="/simulasi-kredit" data-k="${m.id}">Hitung Simulasi Kredit</a>`:""}
+
+${m6Compare(m.id)}<p style="margin-top:24px">${lnk("/harga","Daftar Harga BYD Bali","BYD Bali Price List")} ${lnk("/promo","Promo BYD Bali","BYD Bali Promo")} ${lnk("/test-drive","Test Drive BYD Bali","BYD Bali Test Drive")}</p>
 
 <h2 style="margin-top:56px" data-en="More <b>BYD models</b> in Bali">Model <b>BYD lainnya</b> di Bali</h2><div class="chips rl">${rel}</div>
 
@@ -241,8 +244,8 @@ document.addEventListener("input",e=>{if(e.target.id=="kdp")gaCalc()});
 // #about dan anchor beranda (#models, #technology, #test-drive, #dealer) tetap berupa hash di "/".
 const SX=SEO((()=>{try{return new URL(document.querySelector('link[rel="canonical"]').href).origin}catch(e){return location.origin}})());let RH="";
 const legacy=h=>h=="#simulasi-kredit"?"/simulasi-kredit":h=="#home"?"/":h.startsWith("#model-")&&find(h.slice(7))?"/model/"+h.slice(7):null;
-const known=p=>{p=p.replace(/\/+$/,"")||"/";const q=p.match(/^\/model\/([a-z0-9-]+)$/);return p=="/"||p=="/simulasi-kredit"||!!(q&&find(q[1]))};
-function where(){const p=location.pathname.replace(/\/+$/,"")||"/",q=p.match(/^\/model\/([a-z0-9-]+)$/);if(q&&find(q[1]))return{v:"detail",id:q[1]};if(p=="/simulasi-kredit")return{v:"kredit"};return{v:p=="/"&&location.hash=="#about"?"about":"home"}}
+const known=p=>{p=p.replace(/\/+$/,"")||"/";const q=p.match(/^\/model\/([a-z0-9-]+)$/);return p=="/"||p=="/simulasi-kredit"||!!PAGE_META[p.slice(1)]||!!(q&&find(q[1]))};
+function where(){const p=location.pathname.replace(/\/+$/,"")||"/",q=p.match(/^\/model\/([a-z0-9-]+)$/);if(q&&find(q[1]))return{v:"detail",id:q[1]};if(p=="/simulasi-kredit")return{v:"kredit"};if(PAGE_META[p.slice(1)])return{v:"page",id:p.slice(1)};return{v:p=="/"&&location.hash=="#about"?"about":"home"}}
 /* tepat satu <h1> per tampilan: judul tampilan aktif jadi h1, judul tampilan tersembunyi diturunkan (anak node dipindah, bukan disalin, agar i18n tetap utuh) */
 function retag(el,tag){if(el.localName==tag)return;const n=document.createElement(tag);for(const a of el.attributes)n.setAttribute(a.name,a.value);while(el.firstChild)n.appendChild(el.firstChild);if(el.__idHTML!==undefined)n.__idHTML=el.__idHTML;el.replaceWith(n)}
 function h1sync(main){document.querySelectorAll("[data-h]").forEach(el=>{if(main.contains(el)){el.removeAttribute("role");el.removeAttribute("aria-level");retag(el,"h1")}else{el.setAttribute("role","heading");el.setAttribute("aria-level","2");retag(el,"div")}})}
@@ -255,11 +258,15 @@ const j=document.getElementById("ldj");if(j){const t=JSON.stringify(SX.ld(k,i));
 if(window.BYD_I18N&&BYD_I18N.sync)BYD_I18N.sync()}
 function route(){RH=location.href;const L=legacy(location.hash);if(L&&(location.pathname!=L||location.hash))history.replaceState(null,"",L);
 const w=where(),k=w.v=="kredit",d=w.v=="detail"&&detail(w.id),a=w.v=="about",h=location.hash;lb(0);
-$("#home-view").classList.toggle("hidden",k||d||a);$("#about-view").classList.toggle("hidden",!a);$("#kredit-view").classList.toggle("hidden",!k);DV.classList.toggle("hidden",!d);
+const pg=w.v=="page",PV=$("#page-view"),TS=$("#test-drive");
+if(!(pg&&w.id=="test-drive")&&!$("#home-view").contains(TS))$("#home-view").insertBefore(TS,$("#faq"));/* form test drive dipindah, bukan digandakan */
+if(pg){if(PV.dataset.p!=w.id||!PV.firstElementChild){PV.innerHTML=pageHtml(w.id);PV.dataset.p=w.id}const sl=$("#tdslot");if(sl&&!sl.contains(TS))sl.appendChild(TS)}else if(PV.firstChild){PV.textContent="";delete PV.dataset.p}
+PV.classList.toggle("hidden",!pg);
+$("#home-view").classList.toggle("hidden",k||d||a||pg);$("#about-view").classList.toggle("hidden",!a);$("#kredit-view").classList.toggle("hidden",!k);DV.classList.toggle("hidden",!d);
 if(!d&&DV.firstChild){DV.textContent="";delete DV.dataset.m}
-const v=k?$("#kredit-view"):d?DV:a?$("#about-view"):$("#home-view");h1sync(v);heroRun(!k&&!d&&!a);v.classList.remove("fade");void v.offsetWidth;v.classList.add("fade");
-setHead(k?"kredit":d?"model":"home",d?w.id:"");try{window.bydTrack&&bydTrack.route(k?"kredit":d?"detail":a?"about":"home",d?bnm(find(w.id)):"")}catch(x){}
-if(k||d||a)scrollTo(0,0);else{const el=h.length>1&&document.getElementById(h.slice(1));el?el.scrollIntoView({behavior:RM?"auto":"smooth"}):scrollTo(0,0)}}
+const v=pg?PV:k?$("#kredit-view"):d?DV:a?$("#about-view"):$("#home-view");h1sync(v);heroRun(!k&&!d&&!a&&!pg);v.classList.remove("fade");void v.offsetWidth;v.classList.add("fade");
+setHead(pg?"page":k?"kredit":d?"model":"home",d||pg?w.id:"");try{window.bydTrack&&bydTrack.route(pg?w.id:k?"kredit":d?"detail":a?"about":"home",d?bnm(find(w.id)):"")}catch(x){}
+if(k||d||a||pg)scrollTo(0,0);else{const el=h.length>1&&document.getElementById(h.slice(1));el?el.scrollIntoView({behavior:RM?"auto":"smooth"}):scrollTo(0,0)}}
 function go(u){if(u==location.pathname+location.search+location.hash){route();return}history.pushState(null,"",u);route()}
 /* tautan internal (href asli atau #hash lama) dinavigasi tanpa reload; Ctrl/Cmd/Shift-klik, target=_blank, dan tautan luar dibiarkan */
 document.addEventListener("click",e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest("a[href]");if(!a||a.target=="_blank"||a.hasAttribute("download"))return;
@@ -282,7 +289,7 @@ function tdGo(n){TD.s=n;if(n==2){if(!$("#tn").value)$("#tn").value=CUST.name||""
 function tdOk(n){let ok=true;const set=(id,t)=>{$("#"+id).textContent=t;if(t)ok=false};
 if(n==2){const w=$("#tw").value.replace(/[\s-]/g,""),e=$("#te").value.trim();set("e1",$("#tn").value.trim().length<3?"Nama minimal 3 karakter.":"");set("e2",/^(\+62|62|0)8\d{8,11}$/.test(w)?"":"Nomor WhatsApp tidak valid.");set("e5",!e||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)?"":"Format email tidak valid.")}
 if(n==3){const d=$("#tdd").value;set("e3",d&&d>=$("#tdd").min?"":"Pilih tanggal yang valid.");set("e4",$("#tdt").value?"":"Pilih waktu.")}return ok}
-function tdMsg(){const m=find(TD.m);return ["Hello BYD Sales Team,","","I would like to schedule a test drive.","","CUSTOMER INFORMATION","","Name: "+$("#tn").value.trim(),"WhatsApp: "+$("#tw").value.trim(),"Email: "+($("#te").value.trim()||"-"),"","VEHICLE INFORMATION","","Model: BYD "+m.n,"Variant: "+$("#tvs").value,"","TEST DRIVE SCHEDULE","","Location: "+(tdLoc()=="home"?"Home Visit":"Showroom"),"Preferred Date: "+fdate($("#tdd").value),"Preferred Time: "+$("#tdt").value,"","Additional Notes: "+($("#tno").value.trim()||"-"),"","Please contact me to confirm the test drive schedule.","","Thank you."].join("\n")}
+function tdMsg(){const m=find(TD.m);return ["Hello BYD Sales Team,","","I would like to schedule a test drive.","","CUSTOMER INFORMATION","","Name: "+$("#tn").value.trim(),"WhatsApp: "+$("#tw").value.trim(),"Email: "+($("#te").value.trim()||"-"),"","VEHICLE INFORMATION","","Model: "+bnm(m),"Variant: "+$("#tvs").value,"","TEST DRIVE SCHEDULE","","Location: "+(tdLoc()=="home"?"Home Visit":"Showroom"),"Preferred Date: "+fdate($("#tdd").value),"Preferred Time: "+$("#tdt").value,"","Additional Notes: "+($("#tno").value.trim()||"-"),"","Please contact me to confirm the test drive schedule.","","Thank you."].join("\n")}
 $("#tmc").onclick=e=>{const b=e.target.closest(".mc");if(b)tdPick(b.dataset.id)};
 $("#tdf").addEventListener("click",e=>{if(e.target.closest(".tnext")){if(TD.s==1||tdOk(TD.s))tdGo(TD.s+1)}else if(e.target.closest(".tback"))tdGo(TD.s-1)});
 $("#tdf").addEventListener("input",tdSum);$("#tdf").addEventListener("change",tdSum);

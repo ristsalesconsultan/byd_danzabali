@@ -3,6 +3,10 @@
    Dimuat SEBELUM js/i18n.js; i18n.js menggabungkannya ke kamus EN lewat window.BYD_I18N_EXTRA.
    Kunci = teks Indonesia persis seperti di sumber, nilai = teks Inggris. */
 window.BYD_I18N_EXTRA = {
+  "Dealer BYD Bali · Arista Denpasar": "BYD Dealer Bali · Arista Denpasar",
+  "Harga BYD Bali": "BYD Bali Prices",
+  "Promo BYD Bali": "BYD Bali Promo",
+  "Test Drive BYD": "BYD Test Drive",
   "Layar sentuh pintar 12,8 inci": "12.8-inch smart touchscreen",
   "Pusat kendali hiburan dan pengaturan mobil di tengah dashboard.": "The control hub for entertainment and vehicle settings, in the center of the dashboard.",
   "Varian Premium": "Premium variant",
