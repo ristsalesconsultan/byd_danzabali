@@ -16,6 +16,7 @@ for (const dir of ['js', 'scripts']) for (const f of fs.readdirSync(path.join(ro
 
 // ---- 2. shell (index.html source) + app.js
 const src = read('index.html'), app = read('js/app.js');
+const seoPages = read('js/seo-pages.js');
 ok(src.includes('google-site-verification'), 'google-site-verification meta was removed');
 ok(/<html lang="id"/.test(src), '<html lang="id"> expected');
 ok(/<meta name="viewport" content="width=device-width, initial-scale=1/.test(src), 'Missing responsive viewport meta');
@@ -23,9 +24,9 @@ for (const m of src.matchAll(/<img\b[^>]*>/g)) ok(/\salt="/.test(m[0]), 'index.h
 for (const m of app.matchAll(/<img\b[^>]*?>/g)) ok(/\salt=/.test(m[0]), 'app.js template <img> without alt: ' + m[0].slice(0, 80));
 const ids = [...src.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]), seen = new Set();
 for (const i of ids) { if (seen.has(i)) err('Duplicate id in index.html: ' + i); seen.add(i) }
-for (const id of ['hero', 'models', 'technology', 'test-drive', 'dealer', 'kredit-view', 'about-view', 'detail-view', 'tdf', 'kcf', 'fab', 'lang', 'ldj'])
+for (const id of ['hero', 'models', 'technology', 'test-drive', 'dealer', 'kredit-view', 'about-view', 'detail-view', 'page-view', 'tdf', 'kcf', 'fab', 'lang', 'ldj'])
   ok(seen.has(id), 'Required element #' + id + ' is missing');
-for (const s of ['config.js', 'analytics.js', 'app.js', 'i18n.js']) ok(src.includes('src="/js/' + s + '"'), 'Script /js/' + s + ' is not loaded');
+for (const s of ['config.js', 'analytics.js', 'seo-pages.js', 'app.js', 'i18n.js']) ok(src.includes('src="/js/' + s + '"'), 'Script /js/' + s + ' is not loaded');
 ok(!/(?:src|href)="(?:images|css|js)\//.test(src), 'index.html has a relative asset path; use root-absolute paths (/images/...) so /model/<id> works');
 ok(!/href="#(?:model-|simulasi-kredit|home)/.test(src + app), 'Hash links (#model-*, #simulasi-kredit, #home) must be real URLs');
 ok(!/"images\//.test(app.slice(0, 3000)), 'app.js image paths must be root-absolute');
@@ -36,7 +37,7 @@ try {
   const { buildPages } = require('./pages.js'), pre = require('./prerender.js');
   pages = buildPages(); api = pre.generate(app).api;
   ok(api.M.length >= 10, 'Catalog has fewer than 10 models');
-  ok(pages.length === api.M.length + 2, 'Expected one page per model + home + simulasi-kredit, got ' + pages.length);
+  ok(pages.length === api.M.length + 2 + Object.keys(api.PAGE_META).length, 'Expected home + simulasi-kredit + SEO pages + one per model, got ' + pages.length);
 } catch (e) { err('page generation failed: ' + e.message) }
 const ORIGIN = 'https://byddanzabali.info', byPath = new Map(pages.map(p => [p.path, p]));
 const seenT = new Map(), seenD = new Map(), seenH = new Map();
@@ -64,15 +65,15 @@ for (const p of pages) {
   if (h1s.length) {
     const t = h1s[0][2].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
     ok(t.length > 3, W('empty h1')); ok(!seenH.has(t), W('duplicate h1 "' + t + '"')); seenH.set(t, p.path);
-    const view = { home: 'home', kredit: 'kredit', model: 'detail' }[p.kind];
+    const view = { home: 'home', kredit: 'kredit', model: 'detail', page: 'page' }[p.kind];
     const blk = (h.match(new RegExp('<main id="' + view + '-view"[^>]*>[\\s\\S]*?<\\/main>')) || [''])[0];
     ok(blk.includes(h1s[0][0]), W('h1 must be inside the visible view (' + view + ')'));
     ok(!/class="hidden"/.test((blk.match(/^<main[^>]*>/) || [''])[0]), W('active view is hidden'));
   }
   // views: only the page's own view is visible
   const hid = [...h.matchAll(/<main id="(\w+)-view"( class="hidden")?/g)].map(m => [m[1], !!m[2]]);
-  const want = { home: 'home', kredit: 'kredit', model: 'detail' }[p.kind];
-  ok(hid.length === 4 && hid.every(([n, x]) => x === (n !== want)), W('wrong visible view: ' + JSON.stringify(hid)));
+  const want = { home: 'home', kredit: 'kredit', model: 'detail', page: 'page' }[p.kind];
+  ok(hid.length === 5 && hid.every(([n, x]) => x === (n !== want)), W('wrong visible view: ' + JSON.stringify(hid)));
   // images: alt, absolute src, files exist
   for (const m of h.matchAll(/<img\b[^>]*>/g)) { ok(/\salt="/.test(m[0]), W('<img> without alt: ' + m[0].slice(0, 80))); const s = (m[0].match(/\ssrc="([^"]*)"/) || [])[1]; if (s && !/^(https?:|data:)/.test(s)) ok(s[0] === '/' && assetOk(s), W('bad image src ' + s)) }
   // internal links resolve

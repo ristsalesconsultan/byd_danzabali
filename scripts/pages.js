@@ -29,6 +29,16 @@ function buildPages(o) {
 
   pages.push({ kind: 'kredit', id: '', path: '/simulasi-kredit', file: 'simulasi-kredit.html', html: derive('kredit', '', 'kredit', '', null) });
 
+  // /promo, /harga, /test-drive (isi dari js/seo-pages.js). Form test drive dipindah dari beranda ke /test-drive.
+  const tdRe = /<section class="tdsec" id="test-drive">[\s\S]*?<\/section>/, tdSec = home.match(tdRe)[0];
+  for (const id of Object.keys(api.PAGE_META)) {
+    let h = derive('page', id, 'page', '', null);
+    let inner = api.pageHtml(id);
+    if (id === 'test-drive') { h = h.replace(tdRe, ''); inner = inner.replace('<div id="tdslot"></div>', () => '<div id="tdslot">' + tdSec + '</div>'); }
+    h = h.replace(/<main id="page-view"([^>]*)><\/main>/, (t, a) => '<main id="page-view"' + a + ' data-p="' + id + '">' + inner + '</main>');
+    pages.push({ kind: 'page', id, path: '/' + id, file: id + '.html', html: h });
+  }
+
   for (const m of api.M) {
     const main = api.IMG[m.id][0], d = dims(main);
     let inner = r.detailHtml(m.id);

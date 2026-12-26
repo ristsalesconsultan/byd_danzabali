@@ -51,8 +51,8 @@ function sandbox(appSrc) {
     addEventListener() {}, matchMedia: () => ({ matches: true }), setTimeout: f => { f(); return 0; }, setInterval: () => 0, clearInterval() {}
   };
   const specs = fs.existsSync(path.join(root, 'js', 'specs.js')) ? fs.readFileSync(path.join(root, 'js', 'specs.js'), 'utf8') + '\n' : ''; // spesifikasi lengkap (fsHtml)
-  const script = specs + data + '\nlet cur=0,flt="Semua",auto,GM="",gi=0,ti=2;\n' + helpers + '\n' + seo + '\n' + sub + '\n' + hero + '\n;hero(0);\n' + kat + '\n' + det +
-    '\n;({M,IMG,IMGH,SEO,detail,DV,find,cv,est,rp,bnm})';
+  const script = specs + fs.readFileSync(path.join(root, 'js', 'seo-pages.js'), 'utf8') + '\n' + data + '\nlet cur=0,flt="Semua",auto,GM="",gi=0,ti=2;\n' + helpers + '\n' + seo + '\n' + sub + '\n' + hero + '\n;hero(0);\n' + kat + '\n' + det +
+    '\n;({M,IMG,IMGH,SEO,detail,DV,find,cv,est,rp,bnm,PAGE_META,pageHtml,homeFaq})';
   const api = vm.runInNewContext(script, sb, { filename: 'app.js(prerender)', timeout: 5000 });
   return { api, els };
 }
@@ -63,7 +63,7 @@ function generate(appSrc) {
   const detailHtml = id => { api.DV.dataset = {}; api.DV.innerHTML = ''; if (!api.detail(id)) throw new Error('prerender: unknown model ' + id); return api.DV.innerHTML; };
   return {
     sub: g('#sub').innerHTML, tabs: g('#tabs').innerHTML, chips: g('#chips').innerHTML, rail: g('#rail').innerHTML,
-    hname: g('#hname').innerHTML, hdesc: esc(g('#hdesc').textContent),
+    hname: g('#hname').innerHTML, hdesc: esc(g('#hdesc').textContent), faq: api.homeFaq(),
     himg: { src: g('#himg').src, alt: g('#himg').alt }, hexp: g('#hexp').href, firstHero: api.IMGH[api.M[0].id],
     models: api.M.map(m => ({ id: m.id, name: m.n, variants: m.v })),
     ktbl: ktbl(api), api, detailHtml
@@ -104,11 +104,11 @@ function seoBlock(api, kind, id, origin, opt) {
 }
 
 // ---- markup helpers shared with pages.js
-const MAIN_RE = /<main id="(home|kredit|about|detail)-view"[^>]*>/g;
+const MAIN_RE = /<main id="(home|kredit|about|detail|page)-view"[^>]*>/g;
 const ATTRS = '((?:[^>"]|"[^"]*")*)';
 // exactly one <h1> per page: the heading ([data-h]) of the visible view is an <h1>, headings of hidden views are demoted
 function setH(html, active) {
-  return html.replace(/<main id="(home|kredit|about|detail)-view"[\s\S]*?<\/main>/g, (block, name) => {
+  return html.replace(/<main id="(home|kredit|about|detail|page)-view"[\s\S]*?<\/main>/g, (block, name) => {
     const on = name === active;
     if (on) return block.replace(new RegExp('<div role="heading" aria-level="2"' + ATTRS + '>([\\s\\S]*?)<\\/div>', 'g'),
       (m, a, c) => /\bdata-h\b/.test(a) ? '<h1' + a + '>' + c + '</h1>' : m);
@@ -131,7 +131,7 @@ function render(html, appSrc, o) {
   o = o || {};
   const origin = o.origin || DEFAULT_ORIGIN, r = generate(appSrc);
   let h = html;
-  for (const k of ['sub', 'tabs', 'chips', 'rail', 'hname', 'hdesc', 'ktbl']) h = put(h, k, r[k]);
+  for (const k of ['sub', 'tabs', 'chips', 'rail', 'hname', 'hdesc', 'ktbl', 'faq']) h = put(h, k, r[k]);
   const img = /<img id="himg"[^>]*>/;
   if (!img.test(h)) throw new Error('prerender: #himg not found');
   h = h.replace(img, () => '<img id="himg" alt="' + esc(r.himg.alt) + '" src="' + r.himg.src + '" fetchpriority="high" decoding="async" style="opacity:0">');
